@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Юлия Седяшева — семейный фотограф в Пензе. Тёплые семейные съёмки, помощь с образами и атмосферой.">
+  <title>Юлия Седяшева — семейный фотограф в Пензе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <!--
+    Все тексты, стоимость, контакты, отзывы и альбомы редактируются здесь.
+    Чтобы показать отзывы, заполните массив reviews.
+    Чтобы показать скрытые вопросы, заполните поля faqExtra.
+    Контакты: укажите phone, telegram, whatsapp, vk или email.
+  -->
+  <script>
+    window.SITE_DATA = {
+      name: "Юлия Седяшева",
+      city: "Пенза",
+      role: "Семейный фотограф",
+      experienceYears: 13,
+      priceHour: "7 000 ₽",
+      contacts: {
+        phone: "+79273649928",
+        telegram: "@JulifotoS",
+        whatsapp: "+79273649928",
+        vk: "https://vk.com/sedyasheva_vk",
+        email: ""
+      },
+      priceDetails: {
+        studioRent: "",
+        photoCount: "",
+        deliveryTime: "",
+        prepayment: ""
+      },
+      faqExtra: {
+        reschedule: "",
+        processing: "",
+        publication: ""
+      },
+      reviews: [
+        // Пример заполнения:
+        // { name: "Анна", text: "Текст отзыва", photo: "images/2/dsc_2689.jpg", alt: "Семейная съёмка" }
+      ],
+      albums: [
+        {
+          id: "utro-doma",
+          title: "Утро дома",
+          cover: "images/1/dsc_5210.jpg",
+          coverAlt: "Мама сидит с закрытыми глазами, дети обнимают её",
+          coverPosition: "center 30%",
+          photos: [
+            { src: "images/1/dsc_5258.jpg", alt: "Мама и двое детей смеются, лёжа на кровати" },
+            { src: "images/1/dsc_5210.jpg", alt: "Мама сидит с закрытыми глазами, дети обнимают её" },
+            { src: "images/1/dsc_4525.jpg", alt: "Мама читает книгу с младшим сыном, старший стоит на шведской стенке" },
+            { src: "images/1/dsc_4479.jpg", alt: "Мальчик улыбается, держась за верёвки качелей" },
+            { src: "images/1/dsc_4404.jpg", alt: "Ребёнок висит вниз головой на домашнем турнике" },
+            { src: "images/1/dsc_4362.jpg", alt: "Малыш смотрит сквозь сетку гамака" },
+            { src: "images/1/dsc_5460.jpg", alt: "Двое детей выглядывают из деревянной двери" },
+            { src: "images/1/dsc_5130.jpg", alt: "Мальчик держит на руках пушистого кота" },
+            { src: "images/1/dsc_5149.jpg", alt: "Мама гладит сына по голове" }
+          ]
+        },
+        {
+          id: "progulka-vtroem",
+          title: "Прогулка втроём",
+          cover: "images/2/dsc_2689.jpg",
+          coverAlt: "Семья из трёх человек обнимается на прогулке",
+          coverPosition: "center 28%",
+          photos: [
+            { src: "images/2/dsc_2689.jpg", alt: "Семья из трёх человек обнимается на прогулке" },
+            { src: "images/2/dsc_3329.jpg", alt: "Девочка бежит по тропинке, родители идут следом" },
+            { src: "images/2/dsc_2628.jpg", alt: "Мама в цветочном платье держит дочь за руки" },
+            { src: "images/2/dsc_2676.jpg", alt: "Дочь обнимает папу за плечи" },
+            { src: "images/2/dsc_3224.jpg", alt: "Родители стоят рядом в поле подсолнухов" },
+            { src: "images/2/dsc_3270.jpg", alt: "Папа поднимает маму на руках на грунтовой дороге" },
+            { src: "images/2/dsc_2978.jpg", alt: "Портрет девочки в соломенной шляпе" },
+            { src: "images/2/dsc_3131.jpg", alt: "Портрет папы в соломенной шляпе" }
+          ]
+        },
+        {
+          id: "vsya-semya",
+          title: "Вся семья",
+          cover: "images/4/dsc_4464.jpg",
+          coverAlt: "Семья на пикнике под большим деревом",
+          coverPosition: "center 72%",
+          photos: [
+            { src: "images/4/dsc_4464.jpg", alt: "Семья на пикнике под большим деревом" },
+            { src: "images/4/dsc_4263.jpg", alt: "Родители целуются, дочь сидит у папы на плечах" },
+            { src: "images/4/dsc_4034.jpg", alt: "Папа держит дочь на руках, оба улыбаются" },
+            { src: "images/4/dsc_3951.jpg", alt: "Девочка выглядывает между стволами деревьев" },
+            { src: "images/2/dsc_2843.jpg", alt: "Девочка тянется к листьям, большая семья стоит у озера" },
+            { src: "images/5/dsc_2685.jpg", alt: "Мама улыбается на осенней прогулке, дети бегут позади" }
+          ]
+        },
+        {
+          id: "obyatiya",
+          title: "Объятия",
+          cover: "images/5/dsc_7078_2.jpg",
+          coverAlt: "Родители склонились над новорождённым малышом",
+          coverPosition: "center 30%",
+          photos: [
+            { src: "images/5/dsc_7078_2.jpg", alt: "Родители склонились над новорождённым малышом" },
+            { src: "images/5/dsc_2682.jpg", alt: "Мама поднимает сына на руках в тёплом вечернем свете" },
+            { src: "images/3/dsc_3412.jpg", alt: "Пара нежно касается лицами на закате" },
+            { src: "images/3/dsc_3196.jpg", alt: "Будущие родители улыбаются друг другу" },
+            { src: "images/3/dsc_3322.jpg", alt: "Пара обнимается на прогулке" },
+            { src: "images/3/dsc_3285.jpg", alt: "Мужчина целует руку будущей мамы" },
+            { src: "images/3/dsc_3462.jpg", alt: "Пара смеётся и обнимается в поле" },
+            { src: "images/3/dsc_3114.jpg", alt: "Будущие родители стоят у озера" },
+            { src: "images/3/dsc_3373.jpg", alt: "Пара смотрит на озеро" },
+            { src: "images/3/dsc_3171.jpg", alt: "Пара держится за руки на холме" },
+            { src: "images/3/dsc_3257.jpg", alt: "Пара стоит на холме над озером" },
+            { src: "images/3/dsc_3967.jpg", alt: "Будущая мама держит колосья в поле" },
+            { src: "images/3/dsc_3417.jpg", alt: "Пара почти касается лицами" }
+          ]
+        }
+      ]
+    };
+  </script>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" id="logo-link">
+        <span class="brand-name">Фотограф Юлия Седяшева</span>
+        <span class="brand-role">Семейные съёмки в Пензе</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <a href="#stories">Истории</a>
+        <a href="#about">Обо мне</a>
+        <a href="#price">Стоимость</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="home-view" id="home-view">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <h1 id="hero-title">Вы вместе. Такими, какие вы сейчас.</h1>
+        <p class="hero-lead">Помогу с образами, настроением и атмосферой, чтобы съёмка прошла легко, а фотографии согревали сердце многие годы.</p>
+        <div class="hero-actions">
+          <button class="btn js-book" type="button">Обсудить съёмку</button>
+          <a class="btn btn-ghost" href="#stories">Смотреть истории</a>
+        </div>
+      </section>
+
+      <section class="stories wrap" id="stories" aria-labelledby="stories-title">
+        <h2 class="visually-hidden" id="stories-title">Семейные истории</h2>
+        <div class="covers" id="covers-first"></div>
+      </section>
+
+      <section class="stories wrap" aria-label="Ещё семейные истории">
+        <p class="stories-note">У каждой семьи своя история.</p>
+        <div class="covers" id="covers-second"></div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <figure class="about-photo">
+            <img src="images/portrait.jpg" alt="Портрет фотографа Юлии Седяшевой" loading="lazy">
+          </figure>
+          <div class="about-copy">
+            <p class="eyebrow">Давайте познакомимся</p>
+            <h2 id="about-title">Обо мне</h2>
+            <p>Я Юлия Седяшева, фотограф из Пензы.</p>
+            <p>Уже 13 лет снимаю самых красивых людей и самые счастливые глаза. Особенно люблю семейные истории — объятия, общие шутки и маленькие жесты, в которых столько близости.</p>
+            <p>Помогу подобрать образы и место, создать настроение и освоиться перед камерой. Мне хочется, чтобы сама съёмка стала приятным воспоминанием, а фотографии возвращали вас к теплу этого дня.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="approach-title">
+        <div class="wrap">
+          <p class="eyebrow">Подход</p>
+          <h2 id="approach-title">С вниманием к вашей семье</h2>
+          <div class="cards-3" style="margin-top: 28px;">
+            <article class="info-card">
+              <h3>Образы и место</h3>
+              <p>Помогу подобрать студию и сочетания одежды для всей семьи.</p>
+            </article>
+            <article class="info-card">
+              <h3>Подсказки во время съёмки</h3>
+              <p>Помогу расположиться в кадре и предложу простые действия, с которых легко начать.</p>
+            </article>
+            <article class="info-card">
+              <h3>Ваше настроение</h3>
+              <p>Заранее обсудим пожелания и то, что поможет вам чувствовать себя комфортно.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="process-title">
+        <div class="wrap">
+          <p class="eyebrow">Порядок</p>
+          <h2 id="process-title">Как проходит съёмка</h2>
+          <div class="process-list" style="margin-top: 28px;">
+            <article class="process-item">
+              <span class="process-num">1</span>
+              <div>
+                <h3>Знакомимся</h3>
+                <p>Вы рассказываете, кого хотите снять и какие фотографии вам близки.</p>
+              </div>
+            </article>
+            <article class="process-item">
+              <span class="process-num">2</span>
+              <div>
+                <h3>Готовимся</h3>
+                <p>Выбираем дату, обсуждаем место и образы.</p>
+              </div>
+            </article>
+            <article class="process-item">
+              <span class="process-num">3</span>
+              <div>
+                <h3>Встречаемся</h3>
+                <p>Снимаем вашу семейную историю. Я помогаю освоиться и направляю процесс.</p>
+              </div>
+            </article>
+            <article class="process-item">
+              <span class="process-num">4</span>
+              <div>
+                <h3>Получаем фотографии</h3>
+                <p>Срок готовности, количество снимков и обработку согласуем до бронирования.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="result-title">
+        <div class="wrap result-grid">
+          <div class="result-photos">
+            <img src="images/2/dsc_3329.jpg" alt="Семья идёт по тропинке среди подсолнухов" loading="lazy">
+            <img src="images/2/dsc_2689.jpg" alt="Родители и дочь обнимаются" loading="lazy">
+            <img src="images/2/dsc_2676.jpg" alt="Дочь обнимает папу" loading="lazy">
+          </div>
+          <div class="result-copy">
+            <p class="eyebrow">Результат</p>
+            <h2 id="result-title">Фотографии, на которых вы все вместе</h2>
+            <p>Общие кадры, портреты и небольшие моменты между ними. Взгляды, прикосновения, смех — ваша семья в этот период жизни.</p>
+            <p>Эти фотографии можно пересматривать вместе, распечатать для дома или подарить близким.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="price" aria-labelledby="price-title">
+        <div class="wrap">
+          <p class="eyebrow">Стоимость</p>
+          <h2 id="price-title">Семейная съёмка</h2>
+          <article class="price-card" style="margin-top: 24px;">
+            <h3>Семейная съёмка</h3>
+            <p class="price-value" id="price-value">7 000 ₽ за час</p>
+            <p>В стоимость входят час фотосъёмки, помощь в подборе студии и образов.</p>
+            <p>Перед бронированием обсудим продолжительность, обработку, сроки готовности и дополнительные расходы.</p>
+            <ul class="price-extra" id="price-extra"></ul>
+            <div class="hero-actions">
+              <button class="btn js-book" type="button">Узнать свободные даты</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-alt reviews" id="reviews" hidden aria-labelledby="reviews-title">
+        <div class="wrap">
+          <p class="eyebrow">Отзывы</p>
+          <h2 id="reviews-title">Слова семей</h2>
+          <div class="reviews-list" id="reviews-list" style="margin-top: 24px;"></div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap">
+          <p class="eyebrow">Вопросы</p>
+          <h2 id="faq-title">Вопросы и сомнения</h2>
+          <div class="faq-list" id="faq-list" style="margin-top: 24px;"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="contacts" aria-labelledby="contacts-title">
+        <div class="wrap">
+          <p class="eyebrow">Контакты</p>
+          <h2 id="contacts-title">Напишите Юлии</h2>
+          <p class="section-lead">Напишите, кого вы хотите снять и когда вам удобно. Начнём с вашей идеи.</p>
+          <ul class="contacts-list" id="contacts-list"></ul>
+        </div>
+      </section>
+
+      <section class="section final-block" aria-labelledby="final-title">
+        <div class="wrap">
+          <h2 id="final-title">Выберем день для вашей семьи?</h2>
+          <p class="section-lead">Поводом может стать обычная суббота, приезд родителей или желание наконец собраться в кадре всем вместе.</p>
+          <p class="section-lead">Напишите, кого вы хотите снять и когда вам удобно. Начнём с вашей идеи.</p>
+          <div class="hero-actions" style="justify-content: center;">
+            <button class="btn js-book" type="button">Написать Юлии</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="album-view wrap" id="album-view" hidden>
+      <div class="album-top">
+        <div>
+          <p class="eyebrow">Семейная история</p>
+          <h1 id="album-title"></h1>
+        </div>
+        <a class="btn btn-ghost" href="#stories" id="album-back">К историям</a>
+      </div>
+      <div class="album-gallery" id="album-gallery"></div>
+      <div class="album-end">
+        <button class="btn js-book" type="button">Обсудить похожую съёмку</button>
+        <a class="btn btn-ghost" href="#stories">Вернуться к историям</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Юлия Седяшева · Семейный фотограф · Пенза</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <div class="lightbox-bar">
+        <button class="icon-btn" type="button" id="lightbox-prev" aria-label="Предыдущее фото">‹</button>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <button class="icon-btn" type="button" id="lightbox-next" aria-label="Следующее фото">›</button>
+      </div>
+      <img class="lightbox-image" id="lightbox-image" alt="">
+      <div class="lightbox-bar">
+        <span></span>
+        <button class="icon-btn" type="button" data-close-lightbox aria-label="Закрыть просмотр">×</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice" id="notice" hidden>
+    <div class="notice-backdrop" data-close-notice></div>
+    <div class="notice-card" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+      <h2 id="notice-title">Контакты пока не заполнены</h2>
+      <p id="notice-text">Телефон и ссылки на мессенджеры Юлии ещё не указаны. Добавьте их в блок данных в начале файла index.html — после этого кнопки записи начнут вести к связи.</p>
+      <button class="btn" type="button" data-close-notice>Понятно</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const data = window.SITE_DATA;
+      const homeView = document.getElementById("home-view");
+      const albumView = document.getElementById("album-view");
+      const nav = document.getElementById("site-nav");
+      const navToggle = document.querySelector(".nav-toggle");
+      const header = document.querySelector(".site-header");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const notice = document.getElementById("notice");
+      let currentAlbum = null;
+      let currentIndex = 0;
+      let lastFocus = null;
+
+      const faqItems = [
+        {
+          q: "Мы совсем не умеем позировать",
+          a: "Я помогу с расположением в кадре и подскажу, что делать. Начнём с простых действий и постепенно найдём ваш ритм."
+        },
+        {
+          q: "Как выбрать одежду?",
+          a: "Помогу подобрать образы. Можно начать с фотографий вещей, которые уже есть в вашем гардеробе."
+        },
+        {
+          q: "Как подготовиться к съёмке с ребёнком?",
+          a: "Заранее расскажите о его возрасте, режиме и интересах. Обсудим подходящее время и подготовку."
+        }
+      ];
+
+      if (data.faqExtra.reschedule) faqItems.push({ q: "Можно ли перенести съёмку?", a: data.faqExtra.reschedule });
+      if (data.faqExtra.processing) faqItems.push({ q: "Как проходит обработка фотографий?", a: data.faqExtra.processing });
+      if (data.faqExtra.publication) faqItems.push({ q: "Можно ли публиковать фотографии?", a: data.faqExtra.publication });
+
+      function digitsOnly(value) {
+        return String(value || "").replace(/\D/g, "");
+      }
+
+      function formatPhone(value) {
+        const digits = digitsOnly(value);
+        if (digits.length === 11 && (digits.charAt(0) === "7" || digits.charAt(0) === "8")) {
+          return "+7 " + digits.slice(1, 4) + " " + digits.slice(4, 7) + "-" + digits.slice(7, 9) + "-" + digits.slice(9);
+        }
+        return value;
+      }
+
+      function telegramHref(value) {
+        const text = String(value || "").trim();
+        if (/^https?:\/\//i.test(text)) return text;
+        return "https://t.me/" + text.replace(/^@/, "");
+      }
+
+      function telegramText(value) {
+        const text = String(value || "").trim();
+        const fromUrl = text.replace(/^https?:\/\/(t\.me|telegram\.me)\//i, "");
+        const name = (fromUrl !== text ? fromUrl : text).replace(/^@/, "");
+        return name ? "@" + name : text;
+      }
+
+      function whatsappHref(value) {
+        const text = String(value || "").trim();
+        if (/^https?:\/\//i.test(text)) return text;
+        return "https://wa.me/" + digitsOnly(text);
+      }
+
+      function vkHref(value) {
+        const text = String(value || "").trim();
+        if (/^https?:\/\//i.test(text)) return text;
+        return "https://vk.com/" + text.replace(/^@/, "");
+      }
+
+      function vkText(value) {
+        return String(value || "").trim().replace(/^https?:\/\/(www\.)?vk\.com\//i, "");
+      }
+
+      function contactEntries() {
+        const c = data.contacts;
+        const items = [];
+        if (c.phone) items.push({ label: "Телефон", href: "tel:+" + digitsOnly(c.phone).replace(/^8/, "7"), text: formatPhone(c.phone) });
+        if (c.telegram) items.push({ label: "Telegram", href: telegramHref(c.telegram), text: telegramText(c.telegram), external: true });
+        if (c.whatsapp) items.push({ label: "WhatsApp", href: whatsappHref(c.whatsapp), text: formatPhone(c.whatsapp) || c.whatsapp, external: true });
+        if (c.vk) items.push({ label: "ВКонтакте", href: vkHref(c.vk), text: vkText(c.vk) || c.vk, external: true });
+        if (c.email) items.push({ label: "Почта", href: "mailto:" + c.email, text: c.email });
+        return items;
+      }
+
+      function hasContacts() {
+        return contactEntries().length > 0;
+      }
+
+      function renderCovers() {
+        const first = document.getElementById("covers-first");
+        const second = document.getElementById("covers-second");
+        data.albums.forEach(function (album, index) {
+          const card = document.createElement("a");
+          card.className = "cover-card";
+          card.href = "#istoriya/" + album.id;
+          card.innerHTML =
+            '<div class="cover-photo"><img src="' + album.cover + '" alt="' + album.coverAlt + '" style="object-position:' + album.coverPosition + '" loading="' + (index < 2 ? "eager" : "lazy") + '"></div>' +
+            '<div class="cover-meta"><span class="cover-title">' + album.title + '</span><span class="cover-link">Смотреть историю</span></div>';
+          (index < 2 ? first : second).appendChild(card);
+        });
+      }
+
+      function renderFaq() {
+        const list = document.getElementById("faq-list");
+        faqItems.forEach(function (item, index) {
+          const wrap = document.createElement("article");
+          wrap.className = "faq-item";
+          wrap.innerHTML =
+            '<button type="button" aria-expanded="false" aria-controls="faq-answer-' + index + '">' +
+            "<span>" + item.q + "</span><span aria-hidden='true'>+</span></button>" +
+            '<div class="faq-answer" id="faq-answer-' + index + '">' + item.a + "</div>";
+          wrap.querySelector("button").addEventListener("click", function () {
+            const open = wrap.classList.toggle("is-open");
+            this.setAttribute("aria-expanded", open ? "true" : "false");
+            this.querySelector("span:last-child").textContent = open ? "–" : "+";
+          });
+          list.appendChild(wrap);
+        });
+      }
+
+      function renderPriceExtra() {
+        const list = document.getElementById("price-extra");
+        const details = data.priceDetails;
+        const rows = [
+          ["Аренда студии", details.studioRent],
+          ["Количество фотографий", details.photoCount],
+          ["Срок готовности", details.deliveryTime],
+          ["Предоплата", details.prepayment]
+        ];
+        rows.forEach(function (row) {
+          if (!row[1]) return;
+          const li = document.createElement("li");
+          li.textContent = row[0] + ": " + row[1];
+          list.appendChild(li);
+        });
+        document.getElementById("price-value").textContent = data.priceHour + " за час";
+      }
+
+      function renderReviews() {
+        const filled = (data.reviews || []).filter(function (item) {
+          return item && item.name && item.text;
+        });
+        if (!filled.length) return;
+        const section = document.getElementById("reviews");
+        const list = document.getElementById("reviews-list");
+        filled.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "review-card";
+          card.innerHTML =
+            (item.photo ? '<img src="' + item.photo + '" alt="' + (item.alt || item.name) + '" loading="lazy" style="border-radius:14px;margin-bottom:14px;aspect-ratio:4/5;object-fit:cover;width:100%;">' : "") +
+            "<p>" + item.text + "</p><p style='margin-top:12px;color:var(--text);'><strong>" + item.name + "</strong></p>";
+          list.appendChild(card);
+        });
+        section.hidden = false;
+      }
+
+      function renderContacts() {
+        const list = document.getElementById("contacts-list");
+        const items = contactEntries();
+        if (!items.length) {
+          const li = document.createElement("li");
+          li.innerHTML = "<span>Телефон и мессенджеры пока не указаны. Их можно добавить в блоке данных в начале index.html.</span>";
+          list.appendChild(li);
+          return;
+        }
+        items.forEach(function (item) {
+          const li = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = item.href;
+          link.textContent = item.text;
+          if (item.external) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          }
+          li.appendChild(document.createTextNode(item.label + ": "));
+          li.appendChild(link);
+          list.appendChild(li);
+        });
+      }
+
+      function closeMenu() {
+        nav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Открыть меню");
+      }
+
+      function showHome() {
+        albumView.hidden = true;
+        homeView.hidden = false;
+        currentAlbum = null;
+        document.title = data.name + " — семейный фотограф в Пензе";
+      }
+
+      function showAlbum(id) {
+        const album = data.albums.find(function (item) { return item.id === id; });
+        if (!album) {
+          showHome();
+          return;
+        }
+        currentAlbum = album;
+        homeView.hidden = true;
+        albumView.hidden = false;
+        document.getElementById("album-title").textContent = album.title;
+        document.title = album.title + " — " + data.name;
+        const gallery = document.getElementById("album-gallery");
+        gallery.innerHTML = "";
+        album.photos.forEach(function (photo, index) {
+          const button = document.createElement("button");
+          button.className = "album-photo";
+          button.type = "button";
+          button.setAttribute("aria-label", "Открыть фото: " + photo.alt);
+          button.innerHTML = '<img src="' + photo.src + '" alt="' + photo.alt + '" loading="' + (index < 2 ? "eager" : "lazy") + '">';
+          button.addEventListener("click", function () { openLightbox(index); });
+          gallery.appendChild(button);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function route() {
+        const hash = window.location.hash || "";
+        closeMenu();
+        if (hash.indexOf("#istoriya/") === 0) {
+          showAlbum(hash.replace("#istoriya/", ""));
+          return;
+        }
+        const wasAlbum = !albumView.hidden;
+        showHome();
+        if (wasAlbum && hash) {
+          const target = document.querySelector(hash);
+          if (target) target.scrollIntoView();
+        }
+      }
+
+      function openLightbox(index) {
+        if (!currentAlbum) return;
+        lastFocus = document.activeElement;
+        currentIndex = index;
+        updateLightbox();
+        lightbox.hidden = false;
+        document.getElementById("lightbox-next").focus();
+      }
+
+      function updateLightbox() {
+        const photo = currentAlbum.photos[currentIndex];
+        lightboxImage.src = photo.src;
+        lightboxImage.alt = photo.alt;
+        lightboxCaption.textContent = photo.alt;
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        lightboxImage.src = "";
+        if (lastFocus) lastFocus.focus();
+      }
+
+      function stepLightbox(delta) {
+        const total = currentAlbum.photos.length;
+        currentIndex = (currentIndex + delta + total) % total;
+        updateLightbox();
+      }
+
+      function openNotice() {
+        if (hasContacts()) {
+          window.location.hash = "#contacts";
+          return;
+        }
+        notice.hidden = false;
+        notice.querySelector("[data-close-notice].btn").focus();
+      }
+
+      function closeNotice() {
+        notice.hidden = true;
+      }
+
+      renderCovers();
+      renderFaq();
+      renderPriceExtra();
+      renderReviews();
+      renderContacts();
+      route();
+
+      window.addEventListener("hashchange", route);
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      });
+
+      navToggle.addEventListener("click", function () {
+        const open = !nav.classList.contains("is-open");
+        nav.classList.toggle("is-open", open);
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        navToggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+      });
+
+      nav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+      });
+
+      document.querySelectorAll(".js-book").forEach(function (button) {
+        button.addEventListener("click", openNotice);
+      });
+
+      document.getElementById("lightbox-prev").addEventListener("click", function () { stepLightbox(-1); });
+      document.getElementById("lightbox-next").addEventListener("click", function () { stepLightbox(1); });
+      lightbox.querySelectorAll("[data-close-lightbox]").forEach(function (el) {
+        el.addEventListener("click", closeLightbox);
+      });
+      notice.querySelectorAll("[data-close-notice]").forEach(function (el) {
+        el.addEventListener("click", closeNotice);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (!lightbox.hidden) {
+          if (event.key === "Escape") closeLightbox();
+          if (event.key === "ArrowLeft") stepLightbox(-1);
+          if (event.key === "ArrowRight") stepLightbox(1);
+        } else if (!notice.hidden && event.key === "Escape") {
+          closeNotice();
+        } else if (nav.classList.contains("is-open") && event.key === "Escape") {
+          closeMenu();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
