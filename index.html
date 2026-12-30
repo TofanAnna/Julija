@@ -7,7 +7,7 @@
   <title>Юлия Седяшева — семейный фотограф в Пензе</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -149,7 +149,9 @@
   <main id="main">
     <div class="home-view" id="home-view">
       <section class="hero wrap" aria-labelledby="hero-title">
-        <h1 id="hero-title">Вы вместе. Такими, какие вы сейчас.</h1>
+        <h1 id="hero-title" aria-label="Вы вместе. Такими, какие вы сейчас.">
+          <span class="fold-text" id="hero-fold" data-fold-text="Вы вместе. Такими, какие вы сейчас.">Вы вместе. Такими, какие вы сейчас.</span>
+        </h1>
         <p class="hero-lead">Помогу с образами, настроением и атмосферой, чтобы съёмка прошла легко, а фотографии согревали сердце многие годы.</p>
         <div class="hero-actions">
           <button class="btn js-book" type="button">Обсудить съёмку</button>
@@ -456,8 +458,8 @@
           card.className = "cover-card";
           card.href = "#istoriya/" + album.id;
           card.innerHTML =
-            '<div class="cover-photo"><img src="' + album.cover + '" alt="' + album.coverAlt + '" style="object-position:' + album.coverPosition + '" loading="' + (index < 2 ? "eager" : "lazy") + '"></div>' +
-            '<div class="cover-meta"><span class="cover-title">' + album.title + '</span><span class="cover-link">Смотреть историю</span></div>';
+            '<div class="cover-photo"><img src="' + album.cover + '" alt="' + album.coverAlt + '" style="object-position:' + album.coverPosition + '" loading="' + (index < 2 ? "eager" : "lazy") + '">' +
+            '<div class="cover-meta"><span class="cover-title">' + album.title + '</span><span class="cover-link">Смотреть историю</span></div></div>';
           (index < 2 ? first : second).appendChild(card);
         });
       }
@@ -634,11 +636,205 @@
         notice.hidden = true;
       }
 
+      function initHeroFold() {
+        const root = document.getElementById("hero-fold");
+        if (!root) return;
+
+        const text = root.getAttribute("data-fold-text") || root.textContent.trim();
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const duration = 0.65;
+        const stagger = 0.045;
+        const foldAngle = 92;
+        const creaseShading = 0.55;
+        const hoverRefold = true;
+        const refoldRadius = 140;
+        const refoldAngle = 45;
+        const perspective = 700;
+        const clamp = function (value, min, max) {
+          return Math.min(max, Math.max(min, value));
+        };
+        const power3Out = function (t) {
+          return 1 - Math.pow(1 - t, 4);
+        };
+
+        root.style.setProperty("--fold-perspective", perspective + "px");
+        root.setAttribute("aria-hidden", "true");
+        root.textContent = "";
+
+        const visual = document.createElement("span");
+        visual.className = "fold-text-visual";
+
+        text.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            const space = document.createElement("span");
+            space.className = "fold-text-space";
+            space.textContent = part;
+            visual.appendChild(space);
+            return;
+          }
+
+          const word = document.createElement("span");
+          word.className = "fold-text-word";
+          Array.from(part).forEach(function (char) {
+            const segment = document.createElement("span");
+            segment.className = "fold-text-segment";
+            const piece = document.createElement("span");
+            piece.className = "fold-text-piece";
+            piece.setAttribute("data-fold-text", char);
+            piece.textContent = char;
+            if (!reduceMotion) piece.style.opacity = "0";
+            segment.appendChild(piece);
+            word.appendChild(segment);
+          });
+          visual.appendChild(word);
+        });
+
+        root.appendChild(visual);
+
+        const elements = Array.from(root.querySelectorAll(".fold-text-piece"));
+        if (!elements.length) return;
+
+        const angle = reduceMotion ? 0 : foldAngle;
+        const crease = reduceMotion ? 0 : creaseShading;
+        const refold = hoverRefold && !reduceMotion ? refoldAngle : 0;
+        const unfoldDuration = reduceMotion ? Math.min(duration, 0.22) : duration;
+        const pieces = elements.map(function (element) {
+          element.style.transformOrigin = "50% 0%";
+          return { element: element, t: reduceMotion ? 1 : 0, r: 0, aim: 0 };
+        });
+
+        const shade = function (progress, tilt) {
+          return String(crease * clamp(1 - progress + tilt / 90, 0, 1));
+        };
+
+        const render = function () {
+          pieces.forEach(function (piece) {
+            const tilt = piece.r * refold;
+            const progress = power3Out(piece.t);
+            piece.element.style.transform = "rotateX(" + (-1 * ((1 - progress) * angle + tilt)) + "deg)";
+            piece.element.style.opacity = String(clamp(progress, 0, 1));
+            piece.element.style.setProperty("--fold-crease", shade(progress, tilt));
+          });
+        };
+
+        let startTime = 0;
+        let frame = 0;
+
+        const tick = function (now) {
+          if (!startTime) startTime = now;
+          const elapsed = (now - startTime) / 1000;
+          let playing = false;
+          pieces.forEach(function (piece, index) {
+            const local = clamp((elapsed - index * stagger) / unfoldDuration, 0, 1);
+            piece.t = local;
+            if (local < 1) playing = true;
+          });
+          render();
+          if (playing) frame = window.requestAnimationFrame(tick);
+        };
+
+        if (reduceMotion) {
+          render();
+        } else {
+          const start = function () {
+            render();
+            frame = window.requestAnimationFrame(tick);
+          };
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(start);
+          } else {
+            start();
+          }
+        }
+
+        if (!refold) return;
+
+        let pointer = null;
+        let centers = null;
+        let measured = null;
+        let relaxing = false;
+        let lastRelax = 0;
+
+        const measure = function (box) {
+          centers = pieces.map(function (piece) {
+            const rect = piece.element.parentElement.getBoundingClientRect();
+            return {
+              x: rect.left - box.left + rect.width / 2,
+              y: rect.top - box.top + rect.height / 2
+            };
+          });
+          measured = { width: box.width, height: box.height };
+        };
+
+        const relax = function (time) {
+          const deltaTime = lastRelax ? time - lastRelax : 16;
+          lastRelax = time;
+          const step = Math.min(deltaTime, 64) / 1000;
+          let moving = false;
+          pieces.forEach(function (piece) {
+            const rate = piece.aim > piece.r ? 14 : 6;
+            piece.r += (piece.aim - piece.r) * (1 - Math.exp(-rate * step));
+            if (Math.abs(piece.aim - piece.r) > 0.001) moving = true;
+            else piece.r = piece.aim;
+          });
+          render();
+          if (moving) {
+            window.requestAnimationFrame(relax);
+          } else {
+            relaxing = false;
+            lastRelax = 0;
+          }
+        };
+
+        const aim = function () {
+          const box = root.getBoundingClientRect();
+          const near = pointer &&
+            pointer.x > box.left - refoldRadius &&
+            pointer.x < box.right + refoldRadius &&
+            pointer.y > box.top - refoldRadius &&
+            pointer.y < box.bottom + refoldRadius;
+          if (near && (!centers || Math.abs(box.width - measured.width) + Math.abs(box.height - measured.height) > 1)) {
+            measure(box);
+          }
+          let changed = false;
+          pieces.forEach(function (piece, index) {
+            let value = 0;
+            if (near) {
+              const center = centers[index];
+              const distance = Math.hypot(box.left + center.x - pointer.x, box.top + center.y - pointer.y) / refoldRadius;
+              if (distance < 1) value = 1 - distance * distance * (3 - 2 * distance);
+            }
+            if (value !== piece.aim) changed = true;
+            piece.aim = value;
+          });
+          if (changed && !relaxing) {
+            relaxing = true;
+            window.requestAnimationFrame(relax);
+          }
+        };
+
+        window.addEventListener("pointermove", function (event) {
+          pointer = { x: event.clientX, y: event.clientY };
+          aim();
+        }, { passive: true });
+
+        window.addEventListener("scroll", function () {
+          if (pointer) aim();
+        }, { passive: true, capture: true });
+
+        document.documentElement.addEventListener("pointerleave", function () {
+          pointer = null;
+          aim();
+        });
+      }
+
       renderCovers();
       renderFaq();
       renderPriceExtra();
       renderReviews();
       renderContacts();
+      initHeroFold();
       route();
 
       window.addEventListener("hashchange", route);
