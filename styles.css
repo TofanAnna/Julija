@@ -415,12 +415,15 @@ button {
   content: "";
   position: absolute;
   inset: auto 0 0;
+  z-index: 2;
   height: 46%;
   background: linear-gradient(180deg, transparent, rgba(24, 16, 12, 0.72));
   pointer-events: none;
 }
 
 .cover-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -437,13 +440,95 @@ button {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   padding: 22px 16px 20px;
   color: #fbf6ef;
+}
+
+.album-chroma {
+  --chroma-x: -9999px;
+  --chroma-y: -9999px;
+  --chroma-power: 0;
+  --chroma-r: 260px;
+  --chroma-gray: 1;
+  --chroma-dim: 0.12;
+  --chroma-glow: 0.5;
+  --chroma-border: 1;
+  position: relative;
+}
+
+.album-chroma .chroma-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.album-chroma .chroma-wash,
+.album-chroma .chroma-color,
+.album-chroma .chroma-card-glow {
+  -webkit-mask-image: radial-gradient(
+    circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
+      calc(var(--chroma-y) - var(--chroma-oy, 0px)),
+    var(--chroma-stops)
+  );
+  mask-image: radial-gradient(
+    circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
+      calc(var(--chroma-y) - var(--chroma-oy, 0px)),
+    var(--chroma-stops)
+  );
+}
+
+.album-chroma .chroma-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(130% 70% at 50% 100%, var(--chroma-accent), transparent 72%);
+  opacity: calc(var(--chroma-glow) * var(--chroma-power) * 0.45);
+}
+
+.album-chroma .chroma-mono {
+  filter: grayscale(var(--chroma-gray)) brightness(calc(1 - var(--chroma-dim)));
+}
+
+.album-chroma .chroma-color {
+  opacity: var(--chroma-power);
+}
+
+.album-chroma .chroma-card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px var(--chroma-accent),
+    inset 0 0 16px -8px var(--chroma-accent);
+  opacity: calc(var(--chroma-border) * var(--chroma-power));
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 759px) {
+  .album-chroma .chroma-wash,
+  .album-chroma .chroma-color,
+  .album-chroma .chroma-card-glow {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .album-chroma .chroma-mono {
+    filter: none;
+  }
+
+  .album-chroma .chroma-color,
+  .album-chroma .chroma-card-glow {
+    opacity: 1;
+  }
+
+  .album-chroma .chroma-wash {
+    opacity: 0.18;
+  }
 }
 
 .cover-title {
@@ -1001,5 +1086,20 @@ button {
 
   .fold-text-piece::after {
     opacity: 0 !important;
+  }
+
+  .album-chroma .chroma-wash,
+  .album-chroma .chroma-color,
+  .album-chroma .chroma-card-glow {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .album-chroma .chroma-mono {
+    filter: none;
+  }
+
+  .album-chroma .chroma-color {
+    opacity: 1;
   }
 }
